@@ -7,3 +7,11 @@
 - The host reported a changed host key for 192.168.122.10 (an old entry from an earlier VM). Removed with ssh-keygen -R.
 - Network: default NAT network, enp1s0, 192.168.122.10/24, internet OK.
 - Snapshot 01-ready taken with the VM powered off.
+
+## Step 2: nginx
+- Installed nginx and curl. UFW is not installed on the clone yet, so nothing blocked port 80. It gets installed in Step 4.
+- Site in /var/www/lab-site (index.html and a health file containing ok), owned by www-data.
+- Server block /etc/nginx/sites-available/lab-site, linked into sites-enabled, default site removed.
+- Ran nginx -t before every reload.
+- /health returns 200 with ok, a missing page returns 404.
+- Snapshot 02-site-live taken with the VM powered off.
