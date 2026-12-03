@@ -39,7 +39,6 @@
 - The UDP receive buffer warning in the cloudflared output is harmless.
 - Tunnel stopped after testing. A new one is needed for the public monitor in Step 7.
 - Snapshot 05-published taken with the VM powered off.
-- Volume check: docker volume inspect uptime-kuma shows Mountpoint /var/lib/docker/volumes/uptime-kuma/_data. The data is stored there on the VM disk, outside the container.
 
 ## Step 6: Uptime Kuma
 - Installed docker.io from the Debian repository, enabled at boot, tested with hello-world.
@@ -50,3 +49,4 @@
 - The browser kept showing a cached copy of the old v1 setup form, so the Create button did nothing. An incognito window showed the real v2 page.
 - Persistence test: docker restart uptime-kuma, then the login page appeared (not setup), so the admin account survived.
 - Snapshot 06-uptime-kuma taken with the VM powered off.
+- Volume check: docker volume inspect uptime-kuma shows Mountpoint /var/lib/docker/volumes/uptime-kuma/_data. The data is stored there on the VM disk, outside the container.
