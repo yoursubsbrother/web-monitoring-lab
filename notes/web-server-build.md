@@ -50,3 +50,8 @@
 - Persistence test: docker restart uptime-kuma, then the login page appeared (not setup), so the admin account survived.
 - Snapshot 06-uptime-kuma taken with the VM powered off.
 - Volume check: docker volume inspect uptime-kuma shows Mountpoint /var/lib/docker/volumes/uptime-kuma/_data. The data is stored there on the VM disk, outside the container.
+
+## Step 7: Monitors and Telegram
+- Created a Telegram bot with BotFather, messaged it once, and got my chat ID from userinfobot. Test message arrived. The token stays in Uptime Kuma only.
+- Five monitors and a status page, described in notes/monitors.md. All green after about 5 minutes.
+- No snapshot for this step, to keep the quick tunnel alive for the outage drills.
