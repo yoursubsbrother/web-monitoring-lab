@@ -39,3 +39,14 @@
 - The UDP receive buffer warning in the cloudflared output is harmless.
 - Tunnel stopped after testing. A new one is needed for the public monitor in Step 7.
 - Snapshot 05-published taken with the VM powered off.
+- Volume check: docker volume inspect uptime-kuma shows Mountpoint /var/lib/docker/volumes/uptime-kuma/_data. The data is stored there on the VM disk, outside the container.
+
+## Step 6: Uptime Kuma
+- Installed docker.io from the Debian repository, enabled at boot, tested with hello-world.
+- The lab doc says louislam/uptime-kuma:1, but v1 is no longer maintained. The dashboard showed an outdated-version warning. I removed the container and its volume (only an empty admin account existed, so no migration) and started again on louislam/uptime-kuma:2-slim. Command saved in configs/uptime-kuma-run.sh.
+- Bound to 127.0.0.1:3001, with no UFW rule for 3001. From the host, curl to port 3001 times out. I reach the dashboard through an SSH tunnel: ssh -L 3001:127.0.0.1:3001 web-server.
+- Data lives in the named volume uptime-kuma, not in the container.
+- Database choice in the v2 setup: SQLite, the lightest option for a 1 GB VM.
+- The browser kept showing a cached copy of the old v1 setup form, so the Create button did nothing. An incognito window showed the real v2 page.
+- Persistence test: docker restart uptime-kuma, then the login page appeared (not setup), so the admin account survived.
+- Snapshot 06-uptime-kuma taken with the VM powered off.
