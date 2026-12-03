@@ -15,3 +15,12 @@
 - Ran nginx -t before every reload.
 - /health returns 200 with ok, a missing page returns 404.
 - Snapshot 02-site-live taken with the VM powered off.
+
+## Step 3: HTTPS
+- Self-signed certificate (RSA 2048, 365 days) with SAN web-server.lab and 192.168.122.10, key in /etc/ssl/private/lab-site.key (mode 600), never committed.
+- Port 80 returns a 301 to https. Port 443 serves the site with TLS 1.2 and 1.3 only.
+- Added X-Content-Type-Options, X-Frame-Options, Referrer-Policy and Content-Security-Policy headers.
+- server_tokens off is already set in /etc/nginx/nginx.conf. Setting it again in the site file made nginx -t fail with a duplicate directive error, and the failed test stopped the reload, so the old config kept running.
+- HSTS left out on purpose: with a self-signed certificate it would lock the browser into a broken state if the certificate ever failed.
+- The VM was shut off the next morning (host restart). The config and certificate survived, and nginx started on boot.
+- Snapshot 03-https taken with the VM powered off.
