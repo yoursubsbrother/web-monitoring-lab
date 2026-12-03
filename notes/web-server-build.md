@@ -32,3 +32,10 @@
 - Opened 8080 with ufw allow, curl returned 200 from SimpleHTTP, then removed the rule with ufw delete and confirmed it was blocked again. The firewall rule, not the service, decides who can connect.
 - Final rules saved in configs/ufw-status.txt.
 - Snapshot 04-secured taken with the VM powered off.
+
+## Step 5: Cloudflare quick tunnel
+- Installed cloudflared 2026.11.2 from the .deb, downloaded with curl because curl is already on the VM.
+- Quick tunnel to https://localhost:443 with --no-tls-verify. The public site loaded on a phone on mobile data. /health worked through the tunnel.
+- The UDP receive buffer warning in the cloudflared output is harmless.
+- Tunnel stopped after testing. A new one is needed for the public monitor in Step 7.
+- Snapshot 05-published taken with the VM powered off.
