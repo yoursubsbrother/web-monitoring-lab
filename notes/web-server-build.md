@@ -24,3 +24,11 @@
 - HSTS left out on purpose: with a self-signed certificate it would lock the browser into a broken state if the certificate ever failed.
 - The VM was shut off the next morning (host restart). The config and certificate survived, and nginx started on boot.
 - Snapshot 03-https taken with the VM powered off.
+
+## Step 4: Firewall
+- Installed UFW. Default policy: deny incoming, allow outgoing. Allowed only 22/tcp, 80/tcp and 443/tcp, added before enabling so the SSH session survived.
+- Verified from the host: SSH login, HTTPS 200 and HTTP 301 all still work with UFW on.
+- Blocked-port test: port 8080 (a throwaway python3 http.server) timed out from the host. UFW drops packets silently, so the client sees a timeout, not "connection refused". The kernel log shows each drop as UFW BLOCK with SRC, DPT and PROTO.
+- Opened 8080 with ufw allow, curl returned 200 from SimpleHTTP, then removed the rule with ufw delete and confirmed it was blocked again. The firewall rule, not the service, decides who can connect.
+- Final rules saved in configs/ufw-status.txt.
+- Snapshot 04-secured taken with the VM powered off.
