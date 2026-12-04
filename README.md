@@ -1,6 +1,6 @@
 # web-monitoring-lab
 
-A small website on a Debian VM, served by nginx over HTTPS, published to the internet through a Cloudflare Tunnel with no open ports on my router, and watched by Uptime Kuma, which sends me a Telegram alert when something breaks. I broke it on purpose four times and wrote down what happened.
+A small website on a Debian VM, served by nginx over HTTPS, published to the internet through a Cloudflare Tunnel with no open ports on my router, and watched by Uptime Kuma, which sends me a Telegram alert when something breaks. I ran four drills on it, three of them deliberate breakages, and wrote down what happened.
 
 ![Status page with all five monitors](screenshots/07-status-page.png)
 ![Telegram DOWN alerts during the nginx outage drill](screenshots/08-nginx-down-alert.png)
