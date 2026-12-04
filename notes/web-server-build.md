@@ -55,3 +55,8 @@
 - Created a Telegram bot with BotFather, messaged it once, and got my chat ID from userinfobot. Test message arrived. The token stays in Uptime Kuma only.
 - Five monitors and a status page, described in notes/monitors.md. All green after about 5 minutes.
 - No snapshot for this step, to keep the quick tunnel alive for the outage drills.
+
+## Step 8: Outage drills
+- Four drills, documented with times in notes/outage-drills.md: nginx stopped, config typo caught by nginx -t, tunnel stopped, certificate expiry.
+- Telegram alerts arrived within a minute of each failure. The tunnel was stopped at the end and web-public paused, because a quick tunnel address does not survive a restart.
+- Snapshot 08-drills-done taken with the VM powered off.

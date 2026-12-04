@@ -35,3 +35,8 @@
 - Symptom: ssh, exit and curl pasted as one block. Only the ssh ran.
 - Cause: the passphrase prompt swallowed the pasted lines.
 - Fix: run commands that ask for a password or passphrase on their own.
+
+## 8. Certificate Expiry Notification is greyed out
+- Symptom: the checkbox could not be ticked on web-https-local. Pausing the monitor did not help (and left it unmonitored until I resumed it).
+- Cause: Ignore TLS/SSL errors is ticked, which disables expiry tracking.
+- Fix: track expiry on web-public instead (Cloudflare certificate), and check my own certificate from the VM with openssl x509 -checkend.
